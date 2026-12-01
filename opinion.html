@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opinión y cartas al director · Anotopat</title>
+<meta name="description" content="Editorial de Anotopat y cartas de los lectores: opiniones firmadas, con datos si los hay.">
+<link rel="canonical" href="https://anotopat.site/opinion.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anotopat · Luz y taquígrafos">
+<meta property="og:title" content="Opinión y cartas al director · Anotopat">
+<meta property="og:description" content="Editorial de Anotopat y cartas de los lectores: opiniones firmadas, con datos si los hay.">
+<meta property="og:url" content="https://anotopat.site/opinion.html">
+<meta property="og:image" content="https://anotopat.site/iustitia.jpg">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%239E1B1B'/%3E%3Ctext x='50' y='76' font-size='76' text-anchor='middle' fill='%23F3ECDD' font-family='serif'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="hoja">
+<div class="barra"><span id="fecha"></span><span>Año I · Número 1 · Edición digital</span><span>Precio: gratuito</span></div>
+<div class="cabecera-mini">
+<a class="gotica" href="/">Anotopat</a>
+<span class="titulo">Luz y taquígrafos</span>
+<a class="volver" href="/">← Volver a la portada</a>
+</div>
+<article class="legal" style="font-size:inherit">
+<p class="volanta">Opinión</p>
+<div class="editorial">
+<p class="volanta">Editorial · La opinión de la casa</p>
+<h2 class="pf" style="font-weight:900;font-size:34px;line-height:1.1;margin:0">Por qué Anotopat</h2>
+<p class="cuerpo">Hay frases que no significan nada y, sin embargo, lo dicen todo. Este diario toma su nombre de una de ellas y le busca un sentido: en tagalo, «Ano 'to pa?» viene a ser «¿y esto qué es?». Esa es la pregunta que haremos a cada cifra que se diga en público. Aquí los datos llevan su fuente y las opiniones llevan firma, empezando por la nuestra, que no esconde de qué lado del espejo se mira.</p>
+<p style="margin:12px 0 0;font-size:13px;font-style:italic">— La dirección · diciembre de 2026</p>
+</div>
+<h2 class="pf" style="font-weight:900;font-size:40px;line-height:1.05;margin:0">Cartas al director</h2>
+<p class="entradilla" style="margin-bottom:22px">Escríbanos. Publicamos las opiniones firmadas, con datos si los hay y con educación siempre. La discrepancia es bienvenida; el insulto, no.</p>
+<form class="carta" id="form-web" name="opinion" method="POST">
+<input type="hidden" name="form-name" value="opinion">
+<p class="oculto"><label>No rellenar: <input name="no-rellenar"></label></p>
+<div class="par">
+<label>Nombre y apellidos *<input name="nombre" required autocomplete="name"></label>
+<label>Correo electrónico *<input name="email" type="email" required autocomplete="email"></label>
+</div>
+<div class="par">
+<label>Localidad<input name="localidad"></label>
+<label>Profesión u ocupación<input name="ocupacion"></label>
+</div>
+<label>Título de su opinión *<input name="titulo" required></label>
+<label>Su opinión * <span style="font-weight:400;font-size:12px">(máximo 2.000 caracteres)</span><textarea name="opinion" required maxlength="2000" rows="9"></textarea></label>
+<label>Fuente o dato que respalda su opinión (opcional)<input name="fuente" placeholder="Enlace o referencia"></label>
+<label class="check"><input type="checkbox" name="acepto" value="sí" required><span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto el tratamiento de mis datos para esta finalidad. El correo nunca se publica.</span></label>
+<button type="submit">Enviar opinión</button>
+</form>
+<div class="gracias oculto" id="gracias"><p class="pf" style="margin:0;font-weight:900;font-size:28px">Gracias por escribirnos.</p>
+<p style="margin:10px 0 0;font-size:16px;line-height:1.5">Leeremos su opinión antes de publicarla. Si la publicamos, le avisaremos por correo.</p></div>
+
+<h3 class="pf" style="margin:34px 0 12px;font-size:24px;border-top:1px solid #1B1A17;padding-top:16px">Opiniones publicadas</h3>
+<p class="proximamente" style="text-align:left">Todavía ninguna. La primera puede ser la suya.</p>
+</article>
+<footer class="pie">
+<span>anotopat.site · «Ano 'to pa?», en tagalo: ¿y esto qué es?</span>
+<span><a href="mailto:contacto@anotopat.site">Contacto</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Política de privacidad</a></span>
+</footer>
+</div>
+<script src="comun.js"></script>
+</body>
+</html>
