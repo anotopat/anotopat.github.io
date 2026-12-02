@@ -84,9 +84,13 @@
   put('trio', fmt(4903 + san + 2904));
   put('totalDemocracia', fmt(total));
 
-  // Formulario de opinión (Netlify Forms)
   // Formularios: se envían a un Formulario de Google (GFORM). Sin él, se abre el correo.
-  var GFORM = { accion: '', campos: {} };
+  var GFORM = {
+    accion: 'https://docs.google.com/forms/d/e/1FAIpQLSeSYktXHRC3Ip5lNl6h1K89SpENf-HW119DBnxIIuevryI3xA/formResponse',
+    campos: { tipo: 'entry.1077641278', nombre: 'entry.456407858', email: 'entry.2131271427', localidad: 'entry.1318231711',
+      ocupacion: 'entry.293052793', titulo: 'entry.122496863', opinion: 'entry.675233831', mensaje: 'entry.1901230410',
+      fuente: 'entry.1775313358', acepto: 'entry.1958562971' }
+  };
   var f = $('form-web');
   if (f) f.addEventListener('submit', function (e) {
     e.preventDefault();
