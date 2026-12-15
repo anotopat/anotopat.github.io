@@ -124,3 +124,28 @@ form.carta button{align-self:flex-start;min-height:48px;padding:12px 26px;border
 .mirada .volanta{color:var(--oro)}
 .mirada a{color:var(--oro)}
 .firma{margin:14px 0 0;font-style:italic;text-align:right}
+/* Tablas de datos en las notas */
+.tabla-scroll{overflow-x:auto;margin:10px 0 6px}
+.tabla{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}
+.tabla th{font-family:'Playfair Display',serif;text-align:left;border-bottom:2px solid var(--tinta);padding:6px 8px}
+.tabla td{border-bottom:1px solid rgba(27,26,23,.25);padding:6px 8px;vertical-align:top}
+.tabla tr.pp td:first-child{border-left:5px solid var(--pp)}
+.tabla tr.psoe td:first-child{border-left:5px solid var(--psoe)}
+.nota-tabla{font-size:13px;font-style:italic;margin:4px 0 16px}
+.marca{display:inline-block;width:12px;height:12px;vertical-align:-1px}
+.marca.pp{background:var(--pp)}.marca.psoe{background:var(--psoe)}
+
+/* Verificaciones: llamar la atención de vez en cuando */
+.subtitulo{margin:-4px 0 6px;font-size:19px;line-height:1.35}
+@keyframes temblor{0%,88%,100%{transform:translateX(0) rotate(0)}89%{transform:translateX(-3px) rotate(-.4deg)}90.5%{transform:translateX(3px) rotate(.4deg)}92%{transform:translateX(-2px) rotate(-.2deg)}93.5%{transform:translateX(2px) rotate(.2deg)}95%{transform:translateX(0)}}
+@keyframes destello{0%,86%,100%{color:inherit;background:transparent}90%,94%{color:var(--papel);background:var(--rojo)}92%{color:inherit;background:transparent}}
+.seccion.llamativa>h2{display:inline-block;padding:2px 12px;animation:temblor 7s ease-in-out infinite,destello 7s step-end infinite}
+.seccion.llamativa{text-align:center}
+.seccion.llamativa>*:not(h2){text-align:left}
+.seccion.llamativa>.proximamente{text-align:center}
+nav.secciones a.llamativa-nav{animation:destello 7s step-end infinite;padding:0 4px}
+@media (prefers-reduced-motion:reduce){.seccion.llamativa>h2,nav.secciones a.llamativa-nav{animation:none;color:var(--rojo)}}
+
+.vistazo{border-top:4px double var(--tinta);border-bottom:4px double var(--tinta);padding:14px 0 6px;margin:8px 0 18px}
+.vistazo-t{font-weight:700;font-size:18px;margin:6px 0 8px}
+.vistazo-n{font-size:14px;font-style:italic;margin:2px 0 14px}
