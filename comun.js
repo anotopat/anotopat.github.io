@@ -13,6 +13,10 @@
   var dias = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   if ($('fecha')) $('fecha').textContent = dias[hoy.getDay()] + ', ' + hoy.getDate() + ' de ' + meses[hoy.getMonth()] + ' de ' + hoy.getFullYear();
 
+  // Pie de todas las páginas: coletilla en rojo tras la frase en tagalo
+  var pie = document.querySelector('footer.pie span');
+  if (pie) pie.insertAdjacentHTML('beforeend', ', <span style="color:var(--rojo)">o lo que aquí diríamos: ¡¿Pero esto qué es?!</span>');
+
   // Banderas de las 17 comunidades y las 2 ciudades autónomas
   var B = [
     ['Andalucía','linear-gradient(#0F7A3A 0 33.3%, #FFFFFF 33.3% 66.6%, #0F7A3A 66.6%)'],
