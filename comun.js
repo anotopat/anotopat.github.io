@@ -112,4 +112,39 @@
       location.href = 'mailto:contacto@anotopat.site?subject=' + encodeURIComponent('Anotopat · ' + f.getAttribute('name')) + '&body=' + encodeURIComponent(txt.join('\n\n'));
     }
   });
+
+  // Viñetas: basta con subir el dibujo con su nombre (vineta-....jpg). Si no está, no pasa nada.
+  var V = {
+    'prioridad-nacional': ['Una misma cola: emigrantes españoles de los años sesenta con maletas de cartón y trabajadores de hoy, ante una ventanilla', 'La cola es la misma. Cambian las maletas.'],
+    'indultos': ['Dos políticos inventados en un balancín: el que está arriba firma perdones con una pluma gigante y el de abajo se escandaliza', 'Según le toque el asiento, firma o se escandaliza.'],
+    'gaza-masacre-genocidio': ['Unos señores con paraguas esquivan un charco mientras una niña espera al otro lado con una olla vacía', 'El arte de no mojarse.'],
+    'ego-te-absolvo': ['Un concejal inventado se confiesa ante un teléfono móvil gigante', 'Ego te absolvo. Siguiente publicación.'],
+    'feijoo-guante-blanco': ['Un político de espaldas se prueba unos guantes blancos ante el espejo del sastre; cerca cuelgan unos guantes de boxeo', 'Traje de estreno o sentido de Estado: lo dirá el uso.'],
+    'ayuso-sin-sanchez': ['Una boxeadora de espaldas, en guardia, mira el rincón vacío del cuadrilátero', 'El rincón de enfrente, vacío.'],
+    'dignidad-sin-pasaporte': ['En un muelle, al amanecer, voluntarios reciben con mantas a personas recién llegadas', 'La dignidad no tiene pasaporte.'],
+    'vox-buxade': ['Un inspector con lupa espera ante un archivador con llave; detrás se marchan varias personas', 'Enseñar los papeles antes de que los pidan.'],
+    'barbastro-barbate': ['Una barca de pesca varada en la plaza nevada de un pueblo de montaña; un técnico corta una cinta de película', 'Un segundo, tres fotogramas y ningún mar.'],
+    'justicia-pp-psoe': ['La Justicia, con los ojos vendados, sostiene un reloj enorme; dos equipos protestan a la vez', 'Los dos equipos protestan. El reloj sigue.'],
+    'dato': ['Un sillón grande rodeado de siete relojes de arena de distinto tamaño', 'Mismo sillón, distinta arena.']
+  };
+  var conDibujo = function (k, fn) {
+    var ext = ['jpg', 'png'], prueba = function () {
+      var e = ext.shift(); if (!e) return;
+      var i = new Image(); i.onload = function () { fn(i); }; i.onerror = prueba; i.src = 'vineta-' + k + '.' + e;
+    }; prueba();
+  };
+  var pag = location.pathname.split('/').pop().replace('.html', ''), art = document.querySelector('article');
+  if (V[pag] && art) conDibujo(pag, function (i) {
+    var g = document.createElement('figure'), c = document.createElement('figcaption');
+    g.className = 'vin'; i.alt = V[pag][0]; c.textContent = V[pag][1] + ' Ilustración hecha con IA.';
+    g.append(i, c); art.prepend(g);
+  });
+  if ($('noticias')) Object.keys(V).forEach(function (k) {
+    var a = document.querySelector('.columnas a[href="' + k + '.html"], #verificaciones a[href="' + k + '.html"]');
+    var caja = a && a.closest('.columnas > div, article'); if (!caja) return;
+    conDibujo(k, function (i) {
+      var n = document.createElement('a'); n.className = 'vin-p'; n.href = k + '.html'; n.tabIndex = -1; n.setAttribute('aria-hidden', 'true');
+      i.alt = ''; i.className = 'v'; n.append(i); caja.classList.add('con-vin'); caja.prepend(n);
+    });
+  });
 })();
