@@ -133,7 +133,7 @@
       var i = new Image(); i.onload = function () { fn(i); }; i.onerror = prueba; i.src = 'vineta-' + k + '.' + e;
     }; prueba();
   };
-  var pag = location.pathname.split('/').pop().replace('.html', ''), art = document.querySelector('article');
+  var pag = location.pathname.split('/').pop().replace('.html', ''), art = document.querySelector('article, .articulo-indultos');
   if (V[pag] && art) conDibujo(pag, function (i) {
     var g = document.createElement('figure'), c = document.createElement('figcaption');
     g.className = 'vin'; i.alt = V[pag][0]; c.textContent = V[pag][1] + ' Ilustración hecha con IA.';
